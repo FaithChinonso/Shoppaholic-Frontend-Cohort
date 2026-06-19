@@ -1,0 +1,45 @@
+import { Link } from 'react-router-dom';
+
+const navItems = [
+  { label: 'New In', path: '/products' },
+  { label: 'Women', path: '/products?cat=Women' },
+  { label: 'Men', path: '/products?cat=Men' },
+  { label: 'Accessories', path: '/products?cat=Accessories' },
+  { label: 'Footwear', path: '/products?cat=Footwear' },
+];
+
+function Header() {
+  return (
+    <header className="header">
+      <div className="header-inner">
+        <Link to="/" className="logo">
+          <span className="logo-dark">shopper</span>
+          <span className="logo-accent">holic</span>
+        </Link>
+
+        <nav className="nav">
+          {navItems.map((item) => (
+            <Link key={item.label} to={item.path} className="nav-link">
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="search-bar">
+          <i className="ri-search-line"></i>
+          <input placeholder="Search the collection" />
+        </div>
+
+        <div className="header-icons">
+          <button className="icon-btn"><i className="ri-heart-3-line"></i></button>
+          <button className="icon-btn"><i className="ri-user-3-line"></i></button>
+          <Link to="/products" className="icon-btn">
+            <i className="ri-shopping-bag-3-line"></i>
+          </Link>
+        </div>
+      </div>
+    </header>
+  );
+}
+
+export default Header;
